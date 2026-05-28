@@ -2,6 +2,7 @@
 import java.util.List;
 import java.util.ArrayList;
 
+// <<abstract>>
 interface INotification{
     String getContent();
 }
@@ -21,7 +22,7 @@ class SimpleNotification implements INotification{
 }
 
 // Abstract Decorator: wraps a Notification object.
-
+// <<abstract>>
 abstract class INotificationDecorator implements INotification{
     protected INotification notification;
 
@@ -63,10 +64,12 @@ class SignatureDecorator extends INotificationDecorator{
 
 // Observer interface: each observer gets an update with a Notification pointer.
 
+// <<abstract>>
 interface IObserver{
     void update();
 }
 
+// <<abstract>>
 interface IObservable{
     void addObserver(IObserver observer);
     void removeObserver(IObserver observer);
@@ -165,7 +168,7 @@ class Logger implements IObserver{
 /*============================
   Strategy Pattern Components (Concrete Observer 2)
 =============================*/
-
+// <<abstract>>
 interface INotificationStrategy{
     void sendNotification(String content);
 }
